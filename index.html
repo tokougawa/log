@@ -2442,9 +2442,14 @@ const MB = (() => {
           cc.fillStyle = 'rgba(8,16,40,.55)'; cc.beginPath(); cc.arc(sx, rc, pr, 0, 6.283); cc.fill();
           cc.strokeStyle = 'rgba(255,214,140,.9)'; cc.lineWidth = 1.8; cc.beginPath(); cc.arc(sx, rc, pr, 0, 6.283); cc.stroke();
           cc.beginPath(); cc.moveTo(sx, rc + pr); cc.lineTo(sx, sy - 2); cc.stroke();
-          cc.fillStyle = '#fff'; cc.textAlign = 'center'; cc.textBaseline = 'middle';
-          cc.font = '700 20px Inter,sans-serif'; cc.fillText(String(Math.round(mk)), sx, rc - 6);
-          cc.font = '600 12px Inter,sans-serif'; cc.fillStyle = '#ffe5a3'; cc.fillText('folds', sx, rc + 12);
+          // a little stack of folded paper inside the ring (no numbers: it is what we are folding)
+          const nl = 7, lw = 24, lh = 3.4, y0 = rc + nl * lh / 2;
+          for (let q = 0; q < nl; q++) {
+            const yy = y0 - (q + 1) * lh, off = (q % 2 ? 1.2 : -1.2);
+            cc.fillStyle = q % 2 ? '#efe2b8' : '#fffaf0'; cc.fillRect(sx - lw / 2 + off, yy, lw, lh - .4);
+            cc.fillStyle = 'rgba(120,90,30,.35)'; cc.fillRect(sx - lw / 2 + off, yy + lh - .6, lw, .5);
+          }
+          cc.fillStyle = '#fffdf5'; cc.beginPath(); cc.moveTo(sx - lw / 2 - 1.2, y0 - nl * lh); cc.lineTo(sx + lw / 2 - 1.2, y0 - nl * lh); cc.lineTo(sx + lw / 2 + 4, y0 - nl * lh - 4); cc.lineTo(sx - lw / 2 + 4, y0 - nl * lh - 4); cc.closePath(); cc.fill();
           cc.restore();
         }
         // the straight line to the Moon
